@@ -1,0 +1,802 @@
+/* ==========================================================
+   MOSLASHUVCHAN DIZAYN (telefon / planshet / noutbuk)
+   Bu fayl main.jsx da ENG OXIRIDA ulanadi, shuning uchun boshqa CSS fayllaringizni
+   o'zgartirmasdan ularning ustidan moslashuv qoidalarini qo'shadi.
+   Asosiy to'xtash nuqtalari:
+     1279px - kichik noutbuk     960px - planshet (navbar "burger"ga o'tadi)
+      767px - telefon           447px - kichik telefon
+   ========================================================== */
+
+/* Sahifa chetidan bo'sh joy: katta ekranda 100px (kontent 1240px), kichigida kamayadi */
+:root {
+  --page-pad: 100px;
+}
+@media (max-width: 1279px) {
+  :root { --page-pad: 40px; }
+}
+@media (max-width: 767px) {
+  :root { --page-pad: 16px; }
+}
+
+/* Gorizontal aylantirish (yon tomonga surilish) bo'lmasin */
+/* DIQQAT: overflow-x faqat html ga beriladi. Slide.css da body { height: 100% } bor,
+   body ga ham berilsa sahifa body ichida aylanib qoladi. */
+html {
+  overflow-x: hidden;
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  max-width: 100%;
+}
+img, svg, video {
+  max-width: 100%;
+}
+
+/* ASOSIY SABAB: avval .container 1440px qattiq kenglikda va overflow:hidden edi,
+   shuning uchun telefonda sayt 1440px bo'lib qolib, o'ngdagi savatcha ikonkasi ekrandan chiqib ketgan.
+   Endi u ekranga moslashadi. */
+.container {
+  width: 100%;
+  max-width: 1440px;
+  padding-left: var(--page-pad);
+  padding-right: var(--page-pad);
+  overflow: visible;
+}
+/* Navbar o'z chetini (padding) o'zi boshqaradi */
+.container.nav-container {
+  padding-left: 0;
+  padding-right: 0;
+}
+
+/* ---------- Tepadagi yashil banner ---------- */
+.topbanner {
+  height: auto;
+  min-height: 35px;
+  padding: 6px 12px;
+}
+.container-topbanner-content {
+  flex: 1;
+  padding-left: 20px; /* o'ngdagi X tugmasi hisobiga matn o'rtada turadi */
+  text-align: center;
+}
+.topbanner p {
+  line-height: 1.35;
+}
+@media (max-width: 767px) {
+  .topbanner p,
+  .topbanner a {
+    font-size: 12px;
+  }
+}
+
+/* ---------- NAVBAR ---------- */
+.nav {
+  position: relative;
+}
+/* Oldin .input 318px qattiq kenglikda edi: til, rejim va savatcha qo'shilgach sig'may,
+   savatcha ikonkasi chetga chiqib ketardi. Endi kenglik tarkibga qarab o'zi aniqlanadi. */
+.input {
+  width: auto;
+  flex: 0 0 auto;
+  gap: 12px;
+}
+#inp {
+  width: clamp(150px, 19vw, 274px);
+}
+.lang-select,
+.theme-btn {
+  margin-left: 0;
+  flex-shrink: 0;
+}
+.cart-link {
+  margin-left: 0;
+  width: 38px;
+  height: 38px;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.cart-badge {
+  top: -2px;
+  right: -4px;
+}
+
+/* Planshet va telefon: menyu "burger" tugmasiga o'tadi */
+@media (max-width: 960px) {
+  .nav {
+    padding: 12px 16px;
+  }
+  .nav img {
+    width: 48px;
+    height: 48px;
+  }
+
+  .input {
+    position: static;
+    gap: 10px;
+  }
+  #inp {
+    display: none;
+  }
+  #search {
+    position: static;
+    display: inline-block;
+    font-size: 18px;
+    color: #000000;
+  }
+  #bars {
+    display: block;
+    font-size: 22px;
+    padding: 6px;
+  }
+
+  /* Ochiladigan menyu: navbar tagidan tushadi */
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    width: 100%;
+    height: auto;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    gap: 0;
+    padding: 4px 16px 12px;
+    background-color: #ffffff;
+    border-bottom: 1px solid #e5e5e5;
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.1);
+    transition: none;
+    z-index: 999;
+  }
+  .nav-links.active {
+    display: flex;
+    right: 0;
+    margin-top: 0;
+  }
+  .nav-links li a {
+    display: block;
+    padding: 14px 4px;
+    font-size: 17px;
+    border-bottom: 1px solid #f0f0f0;
+  }
+  .nav-links li:last-child a {
+    border-bottom: none;
+  }
+  html[data-theme="dark"] .nav-links {
+    background-color: #1d231f;
+    border-bottom-color: #2f3531;
+  }
+  html[data-theme="dark"] .nav-links li a {
+    border-bottom-color: #2f3531;
+  }
+  html[data-theme="dark"] #search {
+    color: #f1f1f1;
+  }
+}
+
+@media (max-width: 480px) {
+  .nav {
+    padding: 10px 12px;
+  }
+  .nav img {
+    width: 44px;
+    height: 44px;
+  }
+  .input {
+    gap: 6px;
+  }
+  .lang-select {
+    height: 34px;
+    padding: 0 2px;
+    font-size: 12px;
+  }
+}
+
+/* ---------- HERO (bosh sahifa tepasi) ---------- */
+.hero-container .zor {
+  font-size: clamp(28px, 3vw, 44px);
+}
+@media (max-width: 960px) {
+  .hero-container {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 28px;
+    margin-top: 24px;
+    margin-bottom: 40px;
+    padding: 0;
+  }
+  .hero-container .hero-text {
+    padding-right: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+  .zor {
+    max-width: 100%;
+  }
+  .sarguzasht {
+    max-width: 100%;
+    padding-right: 0;
+  }
+  .xarid {
+    margin-right: 0;
+    width: 100%;
+    max-width: 360px;
+  }
+  .mijozlar {
+    max-width: 100%;
+    padding-right: 0;
+    text-align: left;
+  }
+  .hero-img-box {
+    justify-content: center;
+    margin-top: 0;
+  }
+  /* Eski ".hero-img-box img { margin-top: 400px }" ni bekor qiladi (u Aloqa.css to'qnashuvi uchun edi) */
+  .hero-img-box img {
+    margin-top: 0;
+    max-width: 100%;
+    max-height: 420px;
+    object-fit: cover;
+  }
+}
+@media (max-width: 767px) {
+  .hero-container .zor {
+    font-size: 30px;
+    line-height: 1.2;
+  }
+  .sarguzasht {
+    font-size: 14px;
+  }
+  .son,
+  .plus {
+    font-size: 24px;
+  }
+  .xalqaro {
+    font-size: 12px;
+  }
+}
+@media (max-width: 360px) {
+  .hero-container .zor {
+    font-size: 26px;
+  }
+  .son,
+  .plus {
+    font-size: 20px;
+  }
+  .xalqaro {
+    font-size: 11px;
+  }
+}
+
+/* Aloqa banneridagi yozuv: Hero.css dagi umumiy ".hero-text" qoidalari (width:100% va h.k.)
+   bunga ham tegib, yozuvni ekrandan chiqarib yuborardi. Shuning uchun aniq belgilaymiz. */
+.aloqa-hero .hero-text {
+  width: auto;
+  max-width: 84%;
+  display: block;
+  padding-right: 0;
+  text-align: left;
+}
+
+/* ---------- KATEGORIYALAR ---------- */
+.cate {
+  flex-wrap: wrap;
+  gap: 16px 20px;
+}
+.va {
+  font-size: clamp(22px, 4vw, 32px);
+  text-align: center;
+}
+@media (max-width: 960px) {
+  .cate {
+    justify-content: center;
+    margin-top: 24px;
+    gap: 14px 22px;
+  }
+  .chorid-div,
+  .mebel-div,
+  .oshxona-div,
+  .mebel2-div,
+  .sumka-div {
+    width: auto;
+    height: auto;
+    margin-bottom: 0;
+    gap: 8px;
+    justify-content: flex-start;
+  }
+  .lar,
+  .lr {
+    font-size: 14px;
+    padding-left: 0;
+  }
+}
+
+/* ---------- MAHSULOT KARTALARI ---------- */
+.grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 28px 20px;
+}
+.yigiladigon {
+  width: 100%;
+}
+/* Bosish oson bo'lishi uchun ikonka atrofi kattalashadi (faqat chap tomonga, kartadan chiqib ketmasin) */
+.price-shop #shop {
+  font-size: 18px;
+  padding: 8px 0 8px 14px;
+}
+@media (max-width: 1023px) {
+  .grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (max-width: 767px) {
+  /* Telefonda 2 ta ustun (oldin 1 ta ustun, kartalar juda katta edi) */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px 16px;
+    margin-top: 28px;
+  }
+  .yigiladigon {
+    width: 100%;
+    padding-left: 0;
+  }
+  .kreslo {
+    font-size: 15px;
+    margin-top: 8px;
+  }
+  .reyting {
+    flex-wrap: wrap;
+    gap: 2px;
+  }
+  .reyting h3 {
+    margin-left: 4px;
+    font-size: 12px;
+  }
+  .price {
+    font-size: 18px;
+  }
+  .btn {
+    width: 100%;
+    max-width: 260px;
+  }
+}
+@media (max-width: 340px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- TEZ-TEZ BERILADIGAN SAVOLLAR ---------- */
+@media (max-width: 447px) {
+  .savol-content {
+    width: 100%;
+    padding: 0 var(--page-pad);
+  }
+  .buyurtma,
+  .tolov,
+  .h1-i {
+    width: 100%;
+  }
+  .buyurtma {
+    height: auto;
+    min-height: 77px;
+    padding-bottom: 12px;
+  }
+  .buyurtma p {
+    max-width: 100%;
+    padding-right: 10px;
+    font-size: 14px;
+  }
+  .tolov {
+    height: auto;
+    min-height: 44px;
+    padding: 8px 0;
+  }
+}
+@media (max-width: 767px) {
+  .accardion {
+    min-height: 56px;
+    padding: 12px 14px;
+    border-radius: 16px;
+    margin-bottom: 14px;
+  }
+  .accardion-text h1 {
+    font-size: 18px;
+  }
+  .accardion-text p {
+    font-size: 13px;
+  }
+  .accardion-answer p {
+    font-size: 14px;
+  }
+}
+
+/* ---------- MIJOZLAR FIKRI + SLIDER ---------- */
+@media (max-width: 1023px) {
+  .mamnun-header {
+    padding: 0 var(--page-pad);
+  }
+  .mamnun-header h2 {
+    margin-left: 0;
+    font-size: 32px;
+  }
+}
+@media (max-width: 767px) {
+  .mamnun-section {
+    padding: 36px 0 20px;
+  }
+  .mamnun-header {
+    justify-content: center;
+    margin-bottom: 8px;
+  }
+  .mamnun-header h2 {
+    max-width: 100%;
+    margin-left: 0;
+    font-size: 24px;
+    text-align: center;
+  }
+  .swiper {
+    padding: 16px 16px 40px;
+  }
+}
+
+/* ---------- FOOTER ---------- */
+.footer-bottom {
+  padding: 0 var(--page-pad);
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.footer-cards {
+  flex-wrap: wrap;
+}
+@media (max-width: 767px) {
+  .footer-section {
+    padding: 40px 0 24px;
+  }
+  .footer-top {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 28px 16px;
+    padding-right: 0;
+    margin-bottom: 28px;
+  }
+  .footer-col-logo {
+    grid-column: 1 / -1;
+    flex: none;
+    min-width: 0;
+  }
+  .footer-col {
+    margin-top: 0;
+    min-width: 0;
+  }
+  .footer-socials {
+    margin-top: 0;
+  }
+  .footer-bottom {
+    flex-direction: column;
+    justify-content: center;
+    text-align: center;
+    padding: 0 var(--page-pad);
+  }
+}
+
+/* ---------- MAHSULOTLAR SAHIFASI ---------- */
+.head-mahsulotlar {
+  width: 100%;
+  max-width: 1240px;
+  gap: 32px;
+  margin-bottom: 100px;
+}
+.bacround img {
+  width: clamp(70px, 8.3vw, 120px);
+  height: auto;
+  aspect-ratio: 1 / 1;
+}
+.bacround-right img {
+  width: clamp(260px, 34vw, 444px);
+  height: auto;
+  aspect-ratio: 444 / 530;
+}
+.bacround-righ {
+  flex: 1;
+  min-width: 0;
+}
+.input-button {
+  width: 100%;
+  max-width: 612px;
+  gap: 12px;
+}
+#to {
+  width: auto;
+  flex: 1;
+  max-width: 400px;
+}
+.bottom-mahsulotlar img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1240 / 649;
+  object-fit: cover;
+}
+@media (max-width: 960px) {
+  .head-mahsulotlar {
+    flex-direction: column;
+    align-items: stretch;
+    margin-bottom: 48px;
+  }
+  /* Katta rasm tepada, kichik rasmlar uning tagida */
+  .bacround-left {
+    flex-direction: column-reverse;
+    align-items: stretch;
+    gap: 12px;
+  }
+  .bacround-div {
+    display: flex;
+    gap: 10px;
+  }
+  .bacround {
+    flex: 1;
+    min-width: 0;
+  }
+  .bacround img {
+    width: 100%;
+    margin-bottom: 0;
+  }
+  .bacround-right img {
+    width: 100%;
+    max-width: 440px;
+    display: block;
+    margin: 0 auto;
+  }
+  .bacround-div {
+    width: 100%;
+    max-width: 440px;
+    margin: 0 auto;
+  }
+  .bacround-righ {
+    padding-left: 0;
+  }
+  .input-button {
+    margin-top: 28px;
+  }
+}
+@media (max-width: 767px) {
+  .bottom-mahsulotlar h1 {
+    font-size: 24px;
+    padding-bottom: 24px;
+    text-align: center;
+  }
+  .bottom-mahsulotlar img {
+    margin-bottom: 32px;
+    border-radius: 14px;
+  }
+  #fake-input {
+    width: 130px;
+  }
+  #fake-input span {
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+}
+
+/* ---------- ALOQA SAHIFASI ---------- */
+.aloqa-hero {
+  height: clamp(180px, 32vw, 466px);
+  margin-top: 30px;
+  margin-bottom: 40px;
+}
+.aloqa-hero .hero-text h1 {
+  font-size: clamp(24px, 3.4vw, 42px);
+}
+.aloqa-bottom {
+  width: min(1240px, calc(100% - 2 * var(--page-pad)));
+  height: auto;
+  gap: 60px;
+  margin-bottom: 60px;
+}
+.aloqa-bottom-text {
+  flex: 1;
+  min-width: 0;
+}
+.aloqa-bottom-text h1 {
+  font-size: clamp(30px, 3.5vw, 50px);
+}
+.icon-text {
+  width: 100%;
+  max-width: 365px;
+  gap: 12px;
+}
+.aloqa-bottom-inputs {
+  width: 100%;
+  max-width: 565px;
+  height: auto;
+  padding: 36px 30px;
+}
+.names {
+  width: 100%;
+  height: auto;
+  display: flex;
+  gap: 21px;
+}
+.names input {
+  flex: 1;
+  min-width: 0;
+  width: auto;
+}
+#nam {
+  margin-right: 0;
+}
+#ema,
+#num,
+#textarea {
+  width: 100%;
+}
+@media (max-width: 960px) {
+  .aloqa-bottom {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 32px;
+  }
+  .aloqa-bottom-inputs {
+    max-width: none;
+  }
+}
+@media (max-width: 767px) {
+  .aloqa-bottom-inputs {
+    padding: 24px 16px;
+    border-radius: 20px;
+  }
+  .names {
+    flex-direction: column;
+    gap: 0;
+  }
+  .names input + input {
+    margin-top: 21px;
+  }
+  .icon-text h3 {
+    font-size: 15px;
+    line-height: 1.4;
+  }
+}
+
+/* ---------- BLOG SAHIFASI ---------- */
+.blog-container {
+  padding: 0 var(--page-pad);
+}
+.blog-child1 img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 380 / 253;
+  object-fit: cover;
+}
+@media (max-width: 767px) {
+  .blog-container {
+    padding-top: 24px;
+  }
+  .blog-container h1 {
+    font-size: 30px;
+    line-height: 38px;
+    text-align: center;
+  }
+  .blog-container p {
+    text-align: center;
+    font-size: 15px;
+  }
+  .blog-child-container {
+    gap: 28px;
+    margin-top: 28px;
+  }
+  .blog-child1 {
+    width: 100%;
+    max-width: 420px;
+  }
+}
+
+/* ---------- SAVAT SAHIFASI ---------- */
+@media (max-width: 960px) {
+  .savat-buyurtma {
+    flex-direction: column;
+    gap: 16px;
+    align-items: stretch;
+  }
+  .savat-container,
+  .buyurtma-container {
+    width: 100%;
+    flex: none;
+  }
+  .buyurtma-container {
+    margin-top: 0;
+  }
+}
+@media (max-width: 767px) {
+  .savat-buyurtma {
+    padding: 16px 12px 48px;
+  }
+  .savat {
+    font-size: 24px;
+    margin-bottom: 16px;
+  }
+  .savat-chodir {
+    gap: 12px;
+    padding: 12px;
+    border-radius: 16px;
+  }
+  .savat-chodir img {
+    width: 96px;
+    height: 96px;
+  }
+  .chodir-info {
+    min-width: 0;
+    gap: 8px;
+  }
+  .h3-i h3 {
+    font-size: 16px;
+  }
+  .h3-i .fa-trash {
+    padding: 6px;
+    margin: -6px;
+  }
+  .price-value h2 {
+    font-size: 19px;
+  }
+  .value {
+    gap: 6px;
+    padding: 6px 10px;
+  }
+  .value i {
+    padding: 8px 4px;
+  }
+  .value input {
+    width: 28px;
+    font-size: 16px;
+  }
+  .buyurtma-container {
+    padding: 16px;
+  }
+  .buyurtma-container h1 {
+    font-size: 21px;
+  }
+  .p-price p,
+  .p-price2 p {
+    font-size: 16px;
+  }
+  .input-btn {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .input-btn button {
+    width: 100%;
+  }
+  /* iPhone'da yozish maydoniga bosganda sahifa kattalashib ketmasligi uchun 16px */
+  .iinput input,
+  .form-group input,
+  .form-group textarea {
+    font-size: 16px;
+  }
+  .order-modal {
+    padding: 22px 16px;
+    border-radius: 16px;
+  }
+  .order-modal h2 {
+    font-size: 18px;
+  }
+}
+@media (max-width: 360px) {
+  .savat-chodir img {
+    width: 80px;
+    height: 80px;
+  }
+  .value {
+    padding: 4px 8px;
+  }
+}
+
+/* ---------- "Savatchaga tushdi" yozuvi ---------- */
+.cart-toast {
+  width: max-content;
+  max-width: calc(100vw - 32px);
+  text-align: center;
+}

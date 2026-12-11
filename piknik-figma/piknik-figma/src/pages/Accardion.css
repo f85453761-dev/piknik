@@ -1,0 +1,78 @@
+.accardion-container {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 16px;
+  box-sizing: border-box;
+}
+
+.accardion {
+  width: 100%;
+  min-height: 67px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background-color: rgb(214, 204, 193);
+  border-radius: 22px;
+  margin-bottom: 24px;
+  padding: 14px 20px;
+  box-sizing: border-box;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.accardion:hover {
+  background-color: rgb(204, 193, 181);
+}
+
+.accardion-top {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.accardion-text h1 {
+  font-size: 24px;
+  font-weight: 600;
+  margin: 0;
+  color: #000000;
+}
+
+.accardion-text p {
+  font-size: 15px;
+  font-weight: 400;
+  margin: 6px 0 0 0;
+  color: #2f2a24;
+}
+
+/* .accardion-icon {
+  font-size: 24px;
+  color: #000000;
+  transition: transform 0.25s ease, color 0.2s ease;
+  flex-shrink: 0;
+} */
+
+/* .accardion-icon.rotated {
+  transform: rotate(180deg);
+} */
+
+.accardion-answer {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(0, 0, 0, 0.12);
+}
+
+.accardion-answer p {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.5;
+  color: #111111;
+}
+
+@media (max-width: 447px) {
+  .accardion-container {
+    display: none;
+  }
+
+}

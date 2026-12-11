@@ -1,0 +1,114 @@
+.aloqa-hero {
+    margin-top: 50px;
+    margin-bottom: 50px;
+  position: relative;
+  width: 100%;
+  height: 466px; 
+}
+
+.hero-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; 
+}
+
+/* Faqat Aloqa sahifasi bannerida ishlaydi (Bosh sahifadagi Hero bilan to‘qnashmasligi uchun) */
+.aloqa-hero .hero-text {
+  position: absolute; 
+  top: 50%;
+  left: 8%; 
+  transform: translateY(-50%);
+  color: #fff;
+}
+
+.aloqa-hero .hero-text h1 {
+  font-size: 42px;
+  font-weight: 700;
+}
+
+.aloqa-bottom{
+    width: 1240px;
+    height: 535px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 105px;
+    margin: 0 auto; 
+}
+
+.aloqa-bottom-text h1{
+    color: #011334;
+    font-size: 50px;
+    margin-bottom: 24px;
+}
+
+.icon-text{
+    width: 365px;
+    display: flex;
+    align-items: center;
+    margin-top: 24px;
+    margin-bottom: 24px;
+}
+
+.aloqa-bottom-inputs{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 565px;
+    height: 535px;
+    border:  1px solid #BDBDBD;
+    border-radius: 30px;
+
+}
+
+.names{
+    width: 465px;
+    height: 50px;
+    gap: 21px;
+
+}
+
+
+.names input{
+    width: 222px;
+    height: 50px;
+    border-radius: 10px;
+    border: 1px solid #828282;
+    padding: 7px 0px 7px 17px;
+    outline: none;
+    gap: 21px;
+}
+
+#nam{
+    margin-right: 21px;
+}
+
+#ema{
+    width: 465px;
+    height: 50px;
+    padding: 7px 0px 7px 17px;
+    margin-top: 21px;
+    border-radius: 10px;
+    border: 1px solid #828282;
+    outline: none;
+}
+#num{
+    width: 465px;
+    height: 50px;
+    padding: 7px 0px 7px 17px;
+    margin-top: 21px;
+    border-radius: 10px;
+    border: 1px solid #828282;
+    outline: none;
+}
+
+#textarea{
+    padding: 20px 0 0 20px;
+    margin-top: 20px;
+    width: 465px;
+    height: 140px;
+    border-radius: 10px;
+    border: 1px solid #828282;
+    outline: none;
+}

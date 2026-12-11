@@ -1,0 +1,50 @@
+.topbanner{
+  background-color: #245D30;
+  height: 35px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  
+}
+
+.topbanner p{
+  color: #FFFFFF;
+  font-size: 14px;
+  font-weight: 400;
+
+}
+
+.topbanner a{
+  color: #FFFFFF;
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.topbanner i{
+  width: 20px;
+  height: 20px;
+  color: #FFFFFF;
+
+}
+
+.container-topbanner-content{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 0 auto;
+
+}
+
+
+
+@media (max-width: 447px) {
+  
+  .topbanner{
+    width: 100%;
+    
+  }
+  
+
+
+
+}

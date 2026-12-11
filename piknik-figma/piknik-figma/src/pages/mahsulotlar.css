@@ -1,0 +1,107 @@
+.head-mahsulotlar{
+    width: 1240px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 100px;
+    
+}
+
+.bacround-left{
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.bacround img{
+    width: 120px;
+    height: 120px;
+    background-color: #E9F8EC;
+    border-radius: 18px;
+    margin-bottom: 10px;
+}
+
+.bacround-right img{
+    width: 444px;
+    height: 530px;
+    background-color: #E9F8EC;
+    border-radius: 18px;
+}
+
+.reytn{
+    display: flex;
+    margin-bottom: 14px;
+    margin-top: 14px;
+}
+
+#yuqori{
+    color: #000000;
+    font-weight: 600;
+}
+
+#ushbu{
+    color: #727272;
+    font-size: 16px;
+    margin-top: 15px;
+
+}
+
+.input-button{
+    width: 612px;
+    display: flex;
+    justify-content: space-between;
+    margin-top: 50px;
+}
+
+#fake-input{
+    text-align: center;
+    width: 193px;
+    height: 52px;
+    border-radius: 62px;
+    background-color: #F0F0F0;
+    color: #000000;
+    font-weight: 700;
+    border: none;
+}
+
+#fake-input span{
+    padding-left: 50px;
+    padding-right: 50px;
+}
+
+#to{
+    width: 400px;
+    height: 52px;
+    background-color: #245D30;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 62px;
+
+}
+
+.bacround-righ{
+    padding-left: 30px;
+}
+
+.bottom-mahsulotlar h1{
+    color: #000000;
+    padding-bottom: 50px;
+    font-weight: 700;
+    font-size: 36px;
+    display: flex;
+    justify-content: center;
+}
+
+.bottom-mahsulotlar img{
+    color: #0000004D;
+    width: 1240px;
+    height: 649px;
+    border-radius: 20px;
+    display: flex;
+    margin: 0 auto;
+    margin-bottom: 50px;
+}
+
+@media (max-width: 447px){
+    
+}

@@ -1,0 +1,90 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  margin-top: 50px;
+}
+
+.yigiladigon {
+  width: 295px;
+}
+
+.yigiladigon img {
+  width: 100%;
+  background-color: #E9F8EC;
+  border-radius: 20px;
+  display: block;
+}
+
+.kreslo {
+  color: #000000;
+  font-size: 20px;
+  font-weight: 700;
+  margin-top: 12px;
+}
+
+.reyting {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin: 10px 0;
+}
+
+.reyting h3 {
+  margin: 0 0 0 6px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.price-shop {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.price {
+  margin: 0;
+}
+
+#star {
+  color: #FFC633;
+}
+
+#star-half {
+  color: #FFC633;
+}
+
+.btn {
+  width: 260px;
+  height: 52px;
+  border: 1px solid #245D30;
+  border-radius: 62px;
+  color: #245D30;
+  background-color: transparent;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 30px auto;
+  font-size: 16px;
+  line-height: 100%;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+@media (max-width: 447px) {
+  .grid{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    
+
+  }
+
+  .yigiladigon{
+    width: 370px;
+    padding-left: 50px;
+  }
+
+  
+}

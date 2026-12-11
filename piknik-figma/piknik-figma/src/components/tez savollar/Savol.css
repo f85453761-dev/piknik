@@ -1,0 +1,81 @@
+.savol-content{
+    display: none;
+    margin: 0 auto;
+    margin-bottom: 50px;
+}
+
+.tez{
+    color: #151515;
+    font-size: 25px;
+    font-weight: 700;
+    text-align: center;
+}
+
+.buyurtma{
+    width: 350px;
+    height: 77px;
+    background-color: #F5F5F5;
+    border-radius: 10px;
+    margin: 0 auto;
+    margin-top: 30px;
+}
+
+.h1-i{
+    width: 350px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.h1-i h1{
+    font-size: 12px;
+    font-weight: 600;
+    color: #151515;
+    padding-left: 10px;
+    padding-top: 10px;
+}
+
+.h1-i i{
+    padding: 10px 10px 0 0;
+}
+
+.buyurtma p{
+    font-size: 16px;
+    color: #747474;
+    max-width: 350px;
+    padding-left: 10px;
+    
+}
+
+.tolov{
+    width: 370px;
+    height: 44px;
+    display: flex;
+    margin: 0 auto;
+    justify-content: space-between;
+    margin-top: 20px;
+    align-items: center;
+    background-color: #F5F5F5;
+    border-radius: 10px;
+}
+
+.tolov h2{
+    font-size: 12px;
+    font-weight: 600;
+    padding-left: 10px;
+}
+
+.tolov i{
+    padding-right: 10px;
+}
+
+
+
+
+
+@media (max-width: 447px) {
+
+    .savol-content{
+        display: block;
+    }
+}

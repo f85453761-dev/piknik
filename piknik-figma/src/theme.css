@@ -1,0 +1,256 @@
+/* ==========================================================
+   TUNGI / KUNDUZGI REJIM
+   SettingsContext <html data-theme="dark"> yoki "light" qo'yadi.
+   Kunduzgi rejim - sizning asl dizayningiz (o'zgarmagan).
+   Tungi rejim uchun rang o'zgarishlari pastda.
+   ========================================================== */
+
+body {
+  background-color: #ffffff;
+  color: #000000;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+/* ---------- TUNGI REJIM ---------- */
+html[data-theme="dark"] body {
+  background-color: #121614;
+  color: #eceeed;
+}
+
+/* Navbar */
+html[data-theme="dark"] .nav-links li a,
+html[data-theme="dark"] .cart-link,
+html[data-theme="dark"] #bars {
+  color: #f1f1f1;
+}
+html[data-theme="dark"] hr {
+  background-color: #2f3531;
+}
+html[data-theme="dark"] #inp {
+  background-color: #252b27;
+  color: #f1f1f1;
+}
+html[data-theme="dark"] #inp::placeholder,
+html[data-theme="dark"] #search {
+  color: #9aa09c;
+}
+html[data-theme="dark"] .lang-select {
+  background: #252b27;
+  color: #f1f1f1;
+  border-color: #3a413c;
+}
+html[data-theme="dark"] .theme-btn {
+  color: #ffd54a;
+  border-color: #3a413c;
+}
+
+/* Hero */
+html[data-theme="dark"] .zor,
+html[data-theme="dark"] .son {
+  color: #ffffff;
+}
+html[data-theme="dark"] .sarguzasht,
+html[data-theme="dark"] .xalqaro {
+  color: #b5bab7;
+}
+html[data-theme="dark"] .mijozlar div {
+  border-color: #333a35;
+}
+
+/* Kategoriya va mahsulot kartalari */
+html[data-theme="dark"] .va,
+html[data-theme="dark"] .lar,
+html[data-theme="dark"] .lr,
+html[data-theme="dark"] .kreslo,
+html[data-theme="dark"] .price,
+html[data-theme="dark"] .reyting h3 {
+  color: #f1f1f1;
+}
+html[data-theme="dark"] .yigiladigon img {
+  background-color: #22302a;
+}
+html[data-theme="dark"] .btn {
+  color: #f1f1f1;
+  border-color: #4a524d;
+}
+
+/* Tez-tez beriladigan savollar */
+html[data-theme="dark"] .tez,
+html[data-theme="dark"] .h1-i h1,
+html[data-theme="dark"] .tolov h2 {
+  color: #f1f1f1;
+}
+html[data-theme="dark"] .buyurtma,
+html[data-theme="dark"] .tolov {
+  background-color: #1d231f;
+}
+html[data-theme="dark"] .buyurtma p {
+  color: #aab0ac;
+}
+html[data-theme="dark"] .tolov i,
+html[data-theme="dark"] .h1-i i {
+  color: #f1f1f1;
+}
+
+/* Akkordeon */
+html[data-theme="dark"] .accardion {
+  background-color: #2a2622;
+}
+html[data-theme="dark"] .accardion:hover {
+  background-color: #35302b;
+}
+html[data-theme="dark"] .accardion-text h1,
+html[data-theme="dark"] .accardion-text p,
+html[data-theme="dark"] .accardion-answer p,
+html[data-theme="dark"] .accardion-icon {
+  color: #f1f1f1;
+}
+
+/* Mijozlar fikri */
+html[data-theme="dark"] .mamnun-section {
+  background-color: #121614;
+}
+html[data-theme="dark"] .mamnun-header h2,
+html[data-theme="dark"] .review-author h3,
+html[data-theme="dark"] .arrow-btn {
+  color: #f1f1f1;
+}
+html[data-theme="dark"] .arrow-btn {
+  border-color: #4a524d;
+}
+html[data-theme="dark"] .review-card,
+html[data-theme="dark"] .review-card2,
+html[data-theme="dark"] .review-card3,
+html[data-theme="dark"] .review-card4 {
+  background-color: #1d231f;
+  border-color: #333a35;
+}
+html[data-theme="dark"] .review-text {
+  color: #b5bab7;
+}
+html[data-theme="dark"] .swiper-slide {
+  background: transparent;
+}
+
+/* Aloqa */
+html[data-theme="dark"] .aloqa-bottom-text h1 {
+  color: #f1f1f1;
+}
+html[data-theme="dark"] .aloqa-bottom-text p,
+html[data-theme="dark"] .icon-text h3 {
+  color: #d0d4d1;
+}
+html[data-theme="dark"] .aloqa-bottom-inputs {
+  border-color: #3a413c;
+}
+html[data-theme="dark"] .aloqa-bottom-inputs input,
+html[data-theme="dark"] .aloqa-bottom-inputs textarea {
+  background-color: #1d231f;
+  color: #f1f1f1;
+  border-color: #4a524d;
+}
+
+/* Blog */
+html[data-theme="dark"] .blog-container h1,
+html[data-theme="dark"] .blog-container p,
+html[data-theme="dark"] .blog-child1 h3 {
+  color: #f1f1f1;
+}
+html[data-theme="dark"] .blog-child1 button {
+  color: #f1f1f1;
+  border-color: #4a524d;
+}
+
+/* Mahsulot sahifasi */
+html[data-theme="dark"] #yuqori,
+html[data-theme="dark"] .bottom-mahsulotlar h1,
+html[data-theme="dark"] .sayohat h1,
+html[data-theme="dark"] .sayohat h2,
+html[data-theme="dark"] .reytn h3 {
+  color: #f1f1f1;
+}
+html[data-theme="dark"] #ushbu {
+  color: #aab0ac;
+}
+html[data-theme="dark"] .bacround img,
+html[data-theme="dark"] .bacround-right img {
+  background-color: #22302a;
+}
+html[data-theme="dark"] #fake-input {
+  background-color: #252b27;
+  color: #f1f1f1;
+}
+
+/* Savat sahifasi */
+html[data-theme="dark"] .savat,
+html[data-theme="dark"] .h3-i h3,
+html[data-theme="dark"] .price-value h2,
+html[data-theme="dark"] .buyurtma-container h1,
+html[data-theme="dark"] .p-price h3,
+html[data-theme="dark"] .p-price3 p,
+html[data-theme="dark"] .p-price3 h3,
+html[data-theme="dark"] .value i,
+html[data-theme="dark"] .value input {
+  color: #f1f1f1;
+}
+html[data-theme="dark"] .p-price p,
+html[data-theme="dark"] .p-price2 p {
+  color: #aab0ac;
+}
+html[data-theme="dark"] .savat-chodir,
+html[data-theme="dark"] .buyurtma-container,
+html[data-theme="dark"] .savat-empty {
+  background-color: #1d231f;
+  border-color: #333a35;
+}
+html[data-theme="dark"] .savat-chodir img {
+  background-color: #22302a;
+}
+html[data-theme="dark"] .value,
+html[data-theme="dark"] .iinput {
+  background-color: #2a312d;
+}
+html[data-theme="dark"] .iinput input {
+  color: #f1f1f1;
+}
+html[data-theme="dark"] .iinput i {
+  color: #9aa09c;
+}
+html[data-theme="dark"] .p-price3 {
+  border-top-color: #333a35;
+}
+html[data-theme="dark"] .savat-empty a {
+  color: #6fcf86;
+}
+
+/* Buyurtma oynasi (modal) */
+html[data-theme="dark"] .order-modal {
+  background-color: #1d231f;
+}
+html[data-theme="dark"] .order-modal h2,
+html[data-theme="dark"] .form-group label {
+  color: #f1f1f1;
+}
+html[data-theme="dark"] .form-group input,
+html[data-theme="dark"] .form-group textarea {
+  background-color: #252b27;
+  color: #f1f1f1;
+  border-color: #4a524d;
+}
+
+/* Footer va banner (yashil) ikkala rejimda ham o'zgarmaydi */
+
+/* Buyurtma yuborish natijasi (xato va muvaffaqiyat oynasi) */
+html[data-theme="dark"] .order-error {
+  background-color: #3a1f1f;
+  color: #ff8a8a;
+}
+html[data-theme="dark"] .order-success p {
+  color: #b5bab7;
+}
+html[data-theme="dark"] .order-success-icon {
+  color: #6fcf86;
+}
+html[data-theme="dark"] .order-success-id b {
+  color: #f1f1f1;
+}
